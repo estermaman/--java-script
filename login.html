@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>התחברות למשחק</title>
+  <link rel="stylesheet" href="./login.css">
+</head>
+
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <div class="login-header">
+        <h1>התחברות ל־Cake Rush</h1>
+        <p>הכנס כתובת מייל ושם כדי להתחיל לשחק.</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <label for="email">מייל</label>
+        <input id="email" name="email" type="email" placeholder="example@mail.com" required>
+        <span id="emailError" class="field-error" aria-live="polite"></span>
+
+        <label for="name">שם</label>
+        <input id="name" name="name" type="text" placeholder="הכנס שם" required>
+        <span id="nameError" class="field-error" aria-live="polite"></span>
+
+        <button type="submit" class="btn primary-btn">המשך</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+
+</html>

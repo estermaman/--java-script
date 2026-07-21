@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>נצחת!</title>
+  <link rel="stylesheet" href="./over.css">
+  <link rel="stylesheet" href="./success.css">
+</head>
+<body class="page-hidden">
+  <div class="hero" id="hero">
+    <img src="./imeges/girl.jpg" class="foreground-img" alt="success image">
+    <main class="page-shell">
+      <section class="result-card">
+        <span class="hero-badge">כל הכבוד!</span>
+        <h2 class="status-text">נצחת!</h2>
+        <p class="description-text">השגת <strong id="score">0</strong> נקודות</p>
+        <div class="actions">
+          <a class="primary-button" id="playAgain" href="./game.html">משחק נוסף</a>
+          <a class="primary-button secondary" id="home" href="./home.html">חזרה לדף הבית</a>
+        </div>
+      </section>
+    </main>
+    <audio id="successAudio" src="./שמע/Production Element Title Transition Bell Chime 02.wav" preload="auto"></audio>
+  </div>
+  <script>
+    const scoreEl = document.getElementById('score');
+    const points = sessionStorage.getItem('points') || sessionStorage.getItem('lastWinPoints') || 0;
+    scoreEl.textContent = points;
+    document.addEventListener('DOMContentLoaded', () => {
+      const body = document.body;
+      body.classList.remove('page-hidden');
+      body.classList.add('page-visible');
+      const hero = document.getElementById('hero');
+      hero.classList.add('loaded');
+      const audio = document.getElementById('successAudio');
+      if (audio) {
+        audio.volume = 0.55;
+        audio.play().catch(() => {
+          // דפדפנים חוסמים השמעת אודיו אוטומטית בלי אינטראקציה
+        });
+      }
+    });
+  </script>
+</body>
+</html>

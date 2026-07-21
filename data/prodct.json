@@ -1,0 +1,73 @@
+{
+    "allmaterials": [
+        "imeges/בסיסלב2.png",
+        "imeges/לבןציפוי.png",
+        "imeges/סוכריותפס.png",
+        "imeges/דובדבן.png",
+        "imeges/בסיסריבוע.png",
+        "imeges/choclet.png",
+        "imeges/קצפתלבנה.png",
+        "imeges/שקדיםמעל.png",
+        "imeges/בסיסעיגול.png",
+        "imeges/סוכריות עיגול.png",
+        "imeges/שושנהקצפת.png"
+    ],
+    "cake": [
+        "imeges/עוגהלב.png",
+        "imeges/עוגהשוקולד.png",
+        "imeges/עוגהעיגול.png"
+    ],
+    "readyCake": [
+        {
+            "id": 1,
+            "nameCake": "hart",
+            "imgcake": "imeges/עוגהלב.png",
+            "materials": [
+                "imeges/בסיסלב2.png",
+                "imeges/לבןציפוי.png",
+                "imeges/סוכריותפס.png",
+                "imeges/דובדבן.png"
+            ],
+            "PreparationSteps": [
+                "imeges/בסיסלב2.png",
+                "imeges/לבשלב2.png",
+                "imeges/hart3.png",
+                "imeges/עוגהלב.png"
+            ]
+        },
+        {
+            "id": 2,
+            "nameCake": "choclet",
+            "imgcake": "imeges/עוגהשוקולד.png",
+            "materials": [
+                "imeges/בסיסריבוע.png",
+                "imeges/choclet.png",
+                "imeges/שקדיםמעל.png",
+                "imeges/קצפתלבנה.png"
+            ],
+            "PreparationSteps": [
+                "imeges/בסיסריבוע.png",
+                "imeges/עוגהחום2.png",
+                "imeges/עוגהחום3.png",
+                "imeges/עוגהשוקןלד.png"
+            ]
+        },
+        {
+            "id": 3,
+            "nameCake": "egul",
+            "imgcake": "imeges/עוגהעיגול.png",
+            "materials": [
+                "imeges/בסיסעיגול.png",
+                "imeges/לבןציפוי.png",
+                "imeges/סוכריות עיגול.png",
+                "imeges/שושנהקצפת.png"
+            ],
+            "PreparationSteps": [
+                "imeges/בסיסעיגול.png",
+                "imeges/עיגול2.png",
+                "imeges/עיגול3.png",
+                "imeges/עוגהעיגול.png"
+            ]
+        }
+    ]
+}

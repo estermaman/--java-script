@@ -1,0 +1,144 @@
+/* login.css
+   עיצוב מסך התחברות רספונסיבי שמתאים לסגנון המשחק */
+
+/* כלליות: איפוס קופסאות וסידור גמיש */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+  background: radial-gradient(circle at top left, rgba(162, 111, 255, 0.24), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 144, 234, 0.22), transparent 22%),
+    linear-gradient(180deg, #1c1637 0%, #1d1a3d 100%);
+  color: #f2edff;
+}
+
+.login-page {
+  width: min(100%, 500px);
+  padding: 1.25rem;
+}
+
+.login-card {
+  position: relative;
+  background: rgba(243, 239, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  box-shadow: 0 20px 55px rgba(10, 10, 25, 0.46);
+  padding: 2rem;
+  backdrop-filter: blur(16px);
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: -40px 70% auto auto;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(152, 96, 255, 0.28), transparent 58%);
+  filter: blur(14px);
+  z-index: 0;
+}
+
+.login-header,
+.login-form,
+.primary-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.login-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.login-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+.login-form {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.login-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: #f8f4ff;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.login-form input:focus {
+  outline: 2px solid rgba(197, 134, 255, 0.7);
+  outline-offset: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.field-error {
+  min-height: 1.3rem;
+  font-size: 0.95rem;
+  color: #ffb3d4;
+}
+
+.btn,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a763ff 0%, #6f54ff 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.primary-btn:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px rgba(118, 86, 255, 0.26);
+}
+
+@media (max-width: 440px) {
+  .login-card {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  .login-header h1 {
+    font-size: 2rem;
+  }
+
+  .login-form input {
+    padding: 0.9rem 0.95rem;
+  }
+
+  .primary-btn {
+    font-size: 1rem;
+  }
+}

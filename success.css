@@ -1,0 +1,93 @@
+.hero{
+  position: relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-size:cover;
+  background-position:center;
+  font-family: Arial, Helvetica, sans-serif;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+}
+.hero.loaded{
+  opacity: 1;
+}
+body {
+  background: none !important;
+}
+body.page-hidden {
+  opacity: 0;
+}
+body.page-visible {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* רקע מטושטש שממלא את המסך (מונע פסי שחור) */
+.hero::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('./imeges/girl.jpg');
+  background-size: cover;
+  background-position: center center;
+  filter: blur(28px) brightness(0.6) saturate(0.9);
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+.foreground-img{
+  position: relative;
+  z-index: 2;
+  display: block;
+  max-width: 100%;
+  max-height: 100vh;
+  margin: 0 auto;
+  object-fit: contain; /* הצג את כל התמונה מבלי לחתוך */
+  object-position: center center;
+}
+.overlay-card{
+  /* הפוך את ה-overlay לשקוף מאוד - רק תכיל ריבון קטן */
+  background: transparent;
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  text-align: center;
+  width: auto;
+  backdrop-filter: none;
+}
+.ribbon{
+  display: inline-block;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  padding: 10px 18px;
+  border-radius: 28px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.actions{margin-top:16px}
+.btn{background:#ff6b6b;color:#fff;border:none;padding:10px 16px;border-radius:12px;cursor:pointer;margin:6px}
+.btn.secondary{background:transparent;color:#333;border:1px solid rgba(0,0,0,0.08)}
+
+.ribbon-container{display:none}
+.ribbon{display:none}
+.ribbon-actions{display:none}
+
+.page-shell{position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 3; display:flex; align-items:flex-end; justify-content:center; width:auto; pointer-events: none; padding: 0 16px}
+.result-card{position: relative; background: linear-gradient(135deg, rgba(255,182,193,0.4), rgba(255,105,180,0.24)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 12px 30px rgba(4, 7, 34, 0.22); backdrop-filter: blur(10px); text-align: center; overflow: hidden; max-width:420px; min-width: 280px; width: min(420px, calc(100% - 32px)); pointer-events: auto}
+.result-card .hero-badge{display:inline-block; position: relative; padding: 0.65rem 1.3rem; border-radius: 999px; background: rgba(255,255,255,0.12); color: #e7d8ff; font-weight:700; letter-spacing:0.08em; margin-bottom:1rem}
+.status-text{font-size:1.8rem;color:#ffe5fb;margin:0 0 6px}
+.description-text{margin:0.6rem 0 1.2rem;color:rgba(255,255,255,0.9)}
+.primary-button{display:inline-block;padding:0.7rem 1rem;border-radius:999px;text-decoration:none;color:#ffffff;font-weight:700;background:linear-gradient(135deg,#ff8ad1 0%,#7a6bff 100%);box-shadow:0 10px 20px rgba(122,107,255,0.12);margin:6px}
+.primary-button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff}
+
+@media (max-width: 520px) {
+  .page-shell{justify-content:center;padding-right:0}
+  .result-card{width:92%; max-width:92%; border-radius:14px}
+}
+.title{font-size:34px;margin:0 0 6px;color:#3a3a3a}
+.subtitle{margin:0 0 16px;color:#555;font-size:18px}
+.btn{background:#ff6b6b;color:#fff;border:none;padding:12px 20px;border-radius:12px;cursor:pointer;margin:6px}
+.btn.secondary{background:transparent;color:#333;border:1px solid rgba(0,0,0,0.08)}
+

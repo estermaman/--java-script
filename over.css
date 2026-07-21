@@ -1,0 +1,151 @@
+/* הגדרות כלליות לכל הדף */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f8f5ff;
+  background-image: url('./imeges/over.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* שכבת וילון כהה מעל הרקע כדי לשפר קריאות הטקסט */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 45, 0.55);
+  pointer-events: none;
+}
+
+/* מיכל מרכזי שמרכז את הכרטיסים של העמוד */
+.page-shell {
+  position: relative;
+  width: min(100%, 520px);
+  max-width: 520px;
+  z-index: 1;
+}
+
+/* הכרטיס הראשי של מסך הסיום */
+.result-card {
+  position: relative;
+  background: rgba(20, 17, 51, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(4, 7, 34, 0.45);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* אפקט רדיאלי שמוסיף נגיעה צבעונית לעיצוב */
+.result-card::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  top: -80px;
+  right: -80px;
+  background: radial-gradient(circle at center, rgba(210, 140, 255, 0.24), transparent 60%);
+}
+
+/* תגית כותרת קטנה מעל הטקסט הראשי */
+.hero-badge {
+  display: inline-block;
+  position: relative;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e7d8ff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+}
+
+/* טקסט הסטטוס הראשי שמוצג כ"Game Over" */
+.status-text {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 800;
+  margin: 0;
+  color: #ffe5fb;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* תיאור נוסף מתחת לכותרת */
+.description-text {
+  margin: 1.4rem auto 2rem;
+  max-width: 90%;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* כפתור קריאה לפעולה בהיר ובולט */
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #b96cff 0%, #5e66ff 100%);
+  box-shadow: 0 16px 30px rgba(88, 70, 234, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* אפקט ריחוף על הכפתור */
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px rgba(88, 70, 234, 0.38);
+}
+
+/* מקם קישורים בתוך הכפתור נכון */
+.primary-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 4px;
+}
+
+/* הסרת קו תחתון מקישור בתוך הכפתור */
+.primary-button,
+.primary-button a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* סגנון לחבילה של אייקון אנימציה */
+.fa-beat {
+  animation-iteration-count: var(--fa-animation-iterationcount, 1);
+}
+
+/* נקודות שיפור רספונסיביות למסכים קטנים */
+@media (max-width: 520px) {
+  .result-card {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  .status-text {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+  }
+
+  .description-text {
+    font-size: 0.98rem;
+    margin-bottom: 1.6rem;
+  }
+}
